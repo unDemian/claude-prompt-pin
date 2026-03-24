@@ -1,0 +1,20 @@
+{
+  "name": "claude-prompt-pin",
+  "owner": {
+    "name": "Demian",
+    "url": "https://github.com/unDemian"
+  },
+  "metadata": {
+    "description": "Pins your last prompt as a persistent statusline",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "claude-prompt-pin",
+      "source": "./",
+      "description": "Pins your last prompt as a persistent line above the statusline, always visible no matter how deep the session goes. Works alongside claude-hud.",
+      "category": "productivity",
+      "tags": ["prompt", "pin", "statusline", "hud", "session"]
+    }
+  ]
+}

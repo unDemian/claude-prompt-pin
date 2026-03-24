@@ -1,0 +1,16 @@
+{
+  "name": "claude-prompt-pin",
+  "description": "Pins your last prompt as a persistent statusline — always visible, no matter how deep the session goes",
+  "version": "1.0.0",
+  "author": {
+    "name": "Demian",
+    "url": "https://github.com/unDemian"
+  },
+  "commands": [
+    "./skills/prompt-pin-setup/SKILL.md"
+  ],
+  "homepage": "https://github.com/unDemian/claude-prompt-pin",
+  "repository": "https://github.com/unDemian/claude-prompt-pin",
+  "license": "MIT",
+  "keywords": ["prompt", "pin", "statusline", "hud", "session"]
+}

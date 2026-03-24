@@ -1,0 +1,15 @@
+{
+  "description": "Saves the last user prompt for the statusline and sets the terminal title",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/prompt-title.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

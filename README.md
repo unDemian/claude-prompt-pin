@@ -6,18 +6,33 @@ Open five sessions, lose track of none!
 
 ![claude-prompt-pin in action](screenshot.png)
 
-
-
-
 ## Requirements
 
 - [Claude Code CLI](https://claude.ai/code)
 - `bash`
-- `jq` — `brew install jq` (macOS) or `apt install jq` (Linux) otherwise Google it.
+- `jq` — `brew install jq` (macOS) or `apt install jq` (Linux)
 
-**Optional:** [claude-hud](https://github.com/metatool-ai/claude-hud) — if installed, the statusline delegates to it after showing the prompt pin. Degrades gracefully without it.
+**Optional:** [claude-hud](https://github.com/jarrodwatts/claude-hud) — if installed, the statusline delegates to it after showing the prompt pin. Degrades gracefully without it.
 
-## Installation
+## Installation (Plugin)
+
+Register the marketplace and install:
+
+```bash
+claude /plugin install claude-prompt-pin --marketplace github:unDemian/claude-prompt-pin
+```
+
+Then inside Claude Code, run:
+
+```
+/prompt-pin-setup
+```
+
+This configures the statusline. The prompt-saving hook is registered automatically by the plugin.
+
+## Installation (Manual)
+
+If you prefer not to use the plugin system:
 
 ```bash
 bash install.sh
@@ -25,7 +40,7 @@ bash install.sh
 
 Then start a new Claude Code session.
 
-## Manual Installation
+### Manual steps
 
 1. Copy `hooks/prompt-title.sh` to `~/.claude/hooks/prompt-title.sh` and `chmod +x` it.
 2. Copy `statusline.sh` to `~/.claude/statusline.sh` and `chmod +x` it.
@@ -55,13 +70,13 @@ Then start a new Claude Code session.
 
 ## Uninstallation
 
-```bash
-bash uninstall.sh
-```
+**Plugin:** run `claude /plugin uninstall claude-prompt-pin` and remove the `statusLine` entry from `~/.claude/settings.json`.
+
+**Manual:** run `bash uninstall.sh`.
 
 ## Customization
 
-Edit `~/.claude/statusline.sh` after installation:
+Edit `statusline.sh` (in the plugin cache or `~/.claude/` for manual installs):
 
 - **Change the icon:** Replace `↳` with any character or emoji.
 - **Change colors:** Modify the ANSI escape codes in the `printf` line.
@@ -90,4 +105,4 @@ Claude Code passes `transcript_path` in the JSON payload to both the hook and th
 find ~/.claude/projects -name "*.last-prompt" -delete
 ```
 
-The hook writes to `/dev/tty` directly to avoid injecting escape sequences into Claude's context. The installer merges settings in-place using `jq` — it adds only the `statusLine` and `UserPromptSubmit` hook entries without touching anything else in `settings.json`. Uninstalling surgically removes those entries and cleans up any empty `hooks` objects, leaving the rest of your settings intact.
+The hook writes to `/dev/tty` directly to avoid injecting escape sequences into Claude's context. The plugin hook uses `${CLAUDE_PLUGIN_ROOT}` for portable path resolution. The statusline auto-discovers the latest plugin version at runtime, so it survives plugin updates without needing to re-run `/prompt-pin-setup`.
